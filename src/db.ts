@@ -19,10 +19,10 @@ CREATE TABLE dishes (
   CHECK (length(name) BETWEEN 1 AND 200),
   CHECK (length(category) <= 500),
   CHECK (length(notes) <= 500),
-  CHECK (ccal IS NULL OR ccal BETWEEN -100000 AND 100000),
-  CHECK (protein IS NULL OR protein BETWEEN -100000 AND 100000),
-  CHECK (fat IS NULL OR fat BETWEEN -100000 AND 100000),
-  CHECK (carbs IS NULL OR carbs BETWEEN -100000 AND 100000)
+  CHECK (ccal IS NULL OR ccal BETWEEN 0 AND 100000),
+  CHECK (protein IS NULL OR protein BETWEEN 0 AND 100000),
+  CHECK (fat IS NULL OR fat BETWEEN 0 AND 100000),
+  CHECK (carbs IS NULL OR carbs BETWEEN 0 AND 100000)
 );
 `
 

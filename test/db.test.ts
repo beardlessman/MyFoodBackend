@@ -65,10 +65,12 @@ test('схема отвергает повтор имени и значения 
   assert.throws(() => insertDish(db, { name: '' }), /CHECK/)
   assert.throws(() => insertDish(db, { name: 'а'.repeat(201) }), /CHECK/)
   assert.throws(() => insertDish(db, { name: 'Суп', ccal: 100001 }), /CHECK/)
-  assert.throws(() => insertDish(db, { name: 'Суп', fat: -100001 }), /CHECK/)
+  for (const field of ['ccal', 'protein', 'fat', 'carbs']) {
+    assert.throws(() => insertDish(db, { name: 'Суп', [field]: -0.1 }), /CHECK/, field)
+  }
   assert.throws(() => insertDish(db, { name: 'Суп', notes: 'х'.repeat(501) }), /CHECK/)
   assert.throws(() => insertDish(db, { name: 'Суп', category: null }), /NOT NULL/)
 
-  insertDish(db, { name: 'Суп', ccal: null, protein: -100000, fat: 0, carbs: 100000, category: 'к'.repeat(500) })
+  insertDish(db, { name: 'Суп', ccal: null, protein: 0, fat: 0, carbs: 100000, category: 'к'.repeat(500) })
   assert.deepEqual(db.prepare('SELECT count(*) AS n FROM dishes').get(), { n: 2 })
 })
