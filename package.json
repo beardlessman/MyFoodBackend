@@ -10,6 +10,7 @@
     "dev": "node --import tsx --watch src/server.ts",
     "start": "node --import tsx src/server.ts",
     "import": "node --import tsx src/cli/import-csv.ts",
+    "demo:db": "node --import tsx scripts/create-demo-db.ts",
     "test": "node --import tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
