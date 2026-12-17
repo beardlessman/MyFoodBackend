@@ -18,9 +18,13 @@ export function loadEnv(source: EnvSource = process.env): Env {
   return {
     host: source.HOST ?? '127.0.0.1',
     port: parsePort(source.PORT),
-    databasePath: source.DATABASE_PATH ?? './data/myfood.sqlite',
+    databasePath: loadDatabasePath(source),
     adminToken,
   }
+}
+
+export function loadDatabasePath(source: EnvSource = process.env): string {
+  return source.DATABASE_PATH ?? './data/myfood.sqlite'
 }
 
 function parsePort(raw: string | undefined): number {
