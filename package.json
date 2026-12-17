@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "scripts": {
-    "dev": "node --import tsx --watch src/server.ts",
-    "start": "node --import tsx src/server.ts",
-    "import": "node --import tsx src/cli/import-csv.ts",
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "import": "node --env-file-if-exists=.env --import tsx src/cli/import-csv.ts",
     "demo:db": "node --import tsx scripts/create-demo-db.ts",
     "test": "node --import tsx --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
