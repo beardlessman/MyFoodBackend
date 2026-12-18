@@ -1,3 +1,3 @@
-# Бэкенд для приложения по учету калорий
+# Бэкенд для приложения «Что я ем.»
 
-Репозиторий фронтенда: https://github.com/beardlessman/MyFoodWeb
+Фронтенд: [MyFoodWeb](https://github.com/beardlessman/MyFoodWeb)
