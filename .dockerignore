@@ -1,0 +1,9 @@
+.git
+.gitignore
+.cursor
+node_modules
+dist
+test
+README.md
+*.md
+.DS_Store
