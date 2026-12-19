@@ -1,0 +1,62 @@
+openapi: 3.1.0
+info:
+  title: MyFood API
+  version: 0.1.0
+  description: Бэкенд приложения «Что я ем.»
+
+servers:
+  - url: /
+    description: Этот же сервер
+
+paths:
+  /dishes:
+    get:
+      summary: Список блюд
+      description: Возвращает все блюда из каталога.
+      responses:
+        "200":
+          description: Список блюд
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Dish"
+        "500":
+          description: Не удалось прочитать список блюд
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Dish:
+      type: object
+      required: [name, ccal, protein, fat, carbs, notes]
+      properties:
+        name:
+          type: string
+          example: Гирос
+        ccal:
+          type: number
+          example: 1000
+        protein:
+          type: number
+          example: 42
+        fat:
+          type: number
+          example: 40
+        carbs:
+          type: number
+          example: 115
+        notes:
+          type: string
+          example: лепешка, курица, картофель фри
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          example: Не удалось прочитать список блюд
